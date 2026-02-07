@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up | Goa Unboxed</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-panel">
+            <div class="auth-header">
+                <h1>Goa Unboxed</h1>
+                <p>Access exclusive community contributions.</p>
+            </div>
+            <div class="auth-switcher" role="tablist">
+                <button type="button" class="auth-tab active" data-target="login">Log In</button>
+                <button type="button" class="auth-tab" data-target="signup">Sign Up</button>
+            </div>
+
+            <form id="login" class="auth-form active" novalidate>
+                <div class="form-group">
+                    <label for="login-email">Email address</label>
+                    <input id="login-email" type="email" name="email" required placeholder="you@example.com">
+                    <small class="helper">We will never share your email.</small>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password" name="password" required minlength="8" placeholder="••••••••">
+                </div>
+                <div id="login-feedback" class="form-feedback"></div>
+                <button type="submit" class="submit-btn">Log In</button>
+                <p class="form-note">Forgot your password? Reset through the community admin.</p>
+            </form>
+
+            <form id="signup" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="signup-name">Full name</label>
+                    <input id="signup-name" type="text" name="name" required placeholder="Ishaan Fernandes">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email address</label>
+                    <input id="signup-email" type="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">New password</label>
+                    <input id="signup-password" type="password" name="password" required minlength="8" placeholder="At least 8 characters">
+                    <small class="helper">Use letters and numbers for a strong password.</small>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password-confirm">Confirm password</label>
+                    <input id="signup-password-confirm" type="password" required minlength="8" placeholder="Re-enter your password">
+                </div>
+                <div id="signup-feedback" class="form-feedback"></div>
+                <button type="submit" class="submit-btn">Create account</button>
+                <p class="form-note">By signing up you agree to the community guidelines.</p>
+            </form>
+
+        </section>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.auth-form');
+        const loginForm = document.getElementById('login');
+        const signupForm = document.getElementById('signup');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(btn => btn.classList.remove('active'));
+                forms.forEach(form => form.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.target).classList.add('active');
+            });
+        });
+
+        function isEmail(value) {
+            return /^[\w-.]+@[\w-]+\.[a-z]{2,}$/i.test(value);
+        }
+
+        async function callAuth(action, data) {
+            const response = await fetch('api/auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, data }),
+                credentials: 'include'
+            });
+
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(payload.error || 'Unable to process request.');
+            }
+            return payload;
+        }
+
+        function setFeedback(element, message, isError = true) {
+            element.textContent = message;
+            element.classList.toggle('is-error', isError);
+            element.classList.toggle('is-success', !isError);
+        }
+
+        loginForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const feedback = document.getElementById('login-feedback');
+            feedback.textContent = '';
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                setFeedback(feedback, 'All fields are required.');
+                return;
+            }
+
+            if (!isEmail(email)) {
+                setFeedback(feedback, 'Please provide a valid email address.');
+                return;
+            }
+
+            try {
+                await callAuth('login', { email, password });
+                setFeedback(feedback, 'Logged in successfully! Redirecting...', false);
+                setTimeout(() => {
+                    window.location.href = 'project.html';
+                }, 800);
+            } catch (error) {
+                setFeedback(feedback, error.message);
+            }
+        });
+
+        signupForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const feedback = document.getElementById('signup-feedback');
+            feedback.textContent = '';
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-password-confirm').value;
+
+            if (!name || !email || !password || !confirm) {
+                setFeedback(feedback, 'Please fill out all fields.');
+                return;
+            }
+
+            if (!isEmail(email)) {
+                setFeedback(feedback, 'Enter a valid email address.');
+                return;
+            }
+
+            if (password.length < 8) {
+                setFeedback(feedback, 'Password must be at least 8 characters long.');
+                return;
+            }
+
+            if (password !== confirm) {
+                setFeedback(feedback, 'Passwords do not match.');
+                return;
+            }
+
+            try {
+                await callAuth('signup', { name, email, password });
+                setFeedback(feedback, 'Account created! You can now log in.', false);
+                signupForm.reset();
+                tabs[0].click();
+            } catch (error) {
+                setFeedback(feedback, error.message);
+            }
+        });
+    </script>
+</body>
+</html>

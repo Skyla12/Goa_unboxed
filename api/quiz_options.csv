@@ -1,0 +1,101 @@
+id,question_id,option_text,is_correct
+1,1,"Good morning",0
+2,1,"Thank you",1
+3,1,"Please come",0
+4,1,"How are you?",0
+5,2,"Goodbye",0
+6,2,"Water",0
+7,2,"Hello",1
+8,2,"How much?",0
+9,3,"What is this?",0
+10,3,"I am fine",0
+11,3,"Where are you?",0
+12,3,"How are you?",1
+13,4,"Where do you live?",0
+14,4,"How much is this?",0
+15,4,"What is your name?",1
+16,4,"Who is this?",0
+17,5,"Good morning",1
+18,5,"Good night",0
+19,5,"Thank you",0
+20,5,"Hello",0
+21,6,"Good evening",0
+22,6,"Good day",0
+23,6,"Goodbye",0
+24,6,"Good night",1
+25,7,"Make noise",0
+26,7,"Keep quiet",1
+27,7,"Keep standing",0
+28,7,"Go away",0
+29,8,"Go there",0
+30,8,"Sit down",0
+31,8,"Stand up",0
+32,8,"Come here",1
+33,9,"I have",0
+34,9,"I am going",0
+35,9,"I want",1
+36,9,"I like",0
+37,10,"I don't have",0
+38,10,"I don't want",1
+39,10,"I don't know",0
+40,10,"I am not",0
+41,11,"Today",0
+42,11,"Yesterday",0
+43,11,"Now",0
+44,11,"Tomorrow",1
+45,12,"Today",1
+46,12,"Tomorrow",0
+47,12,"Now",0
+48,12,"Later",0
+49,13,"Today",0
+50,13,"Later",0
+51,13,"Before",0
+52,13,"Yesterday",1
+53,14,"Sun",0
+54,14,"Cloud",0
+55,14,"Rain",1
+56,14,"Water",0
+57,15,"Water",0
+58,15,"Wind",1
+59,15,"Fire",0
+60,15,"Earth",0
+61,16,"Milk",0
+62,16,"Wine",0
+63,16,"Juice",0
+64,16,"Water",1
+65,17,"House",0
+66,17,"Book",0
+67,17,"Food",1
+68,17,"Sleep",0
+69,18,"Rice",0
+70,18,"Fish",0
+71,18,"Bread",1
+72,18,"Egg",0
+73,19,"Fish",1
+74,19,"Water",0
+75,19,"Bread",0
+76,19,"Meat",0
+77,20,"Curry",0
+78,20,"Meat",0
+79,20,"Salt",0
+80,20,"Rice",1
+81,21,"Bad",0
+82,21,"Good",1
+83,21,"Hot",0
+84,21,"Cold",0
+85,22,"Small",0
+86,22,"Red",0
+87,22,"Big",1
+88,22,"Fast",0
+89,23,"Small",1
+90,23,"Big",0
+91,23,"White",0
+92,23,"Slow",0
+93,24,"Where?",0
+94,24,"Who?",0
+95,24,"Why?",0
+96,24,"How much?",1
+97,25,"When?",0
+98,25,"Why?",0
+99,25,"How?",0
+100,25,"Where?",1

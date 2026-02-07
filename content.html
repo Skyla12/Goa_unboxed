@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Stories - Goa Unboxed</title>
+    <link rel="stylesheet" href="css/project.css">
+    <link rel="stylesheet" href="css/content.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKVBCEY6Y+5q9ctdTXL2aem4ZgF1FhFZCSftd1LZCfmhktB+0Z1Pp2ylkG8R3rj7lzPJw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="project.html" class="logo">
+                <img src="images/logobg.png" alt="Goa Unboxed Logo">
+                <span>Goa Unboxed</span>
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="project.html">Home</a></li>
+                    <li><a href="php/map.php">Heritage Map</a></li>
+                    <li><a href="php/speak.php">Speak Konkani</a></li>
+                    <li><a href="content.html" class="active-page">Community</a></li>
+                </ul>
+                <div class="user-pill" id="user-pill">
+                    <a class="pill-login" href="login.html">Log in</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="content-page-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Share Your Goa Story</h1>
+                <p>Connect with fellow Goans and heritage lovers. Share your memories, recipes, and photos!</p>
+                <button class="cta-button" onclick="scrollToContribute()">Contribute Now</button>
+            </div>
+        </section>
+
+        <!-- Community Pulse -->
+        <section class="community-pulse" id="community-pulse">
+            <div class="pulse-cards">
+                <article class="pulse-card">
+                    <p>Stories shared</p>
+                    <h3 id="pulse-stories-count">0</h3>
+                    <small>Latest memory: <span id="pulse-stories-latest">—</span></small>
+                    <button class="pulse-link" onclick="switchTab('stories')">Browse Stories</button>
+                </article>
+                <article class="pulse-card">
+                    <p>Photos uploaded</p>
+                    <h3 id="pulse-photos-count">0</h3>
+                    <small>Latest photo: <span id="pulse-photos-latest">—</span></small>
+                    <button class="pulse-link" onclick="switchTab('photos')">View Gallery</button>
+                </article>
+                <article class="pulse-card">
+                    <p>Recipes shared</p>
+                    <h3 id="pulse-recipes-count">0</h3>
+                    <small>Latest recipe: <span id="pulse-recipes-latest">—</span></small>
+                    <button class="pulse-link" onclick="switchTab('recipes')">See Recipes</button>
+                </article>
+                <article class="pulse-card">
+                    <p>Events announced</p>
+                    <h3 id="pulse-events-count">0</h3>
+                    <small>Latest event: <span id="pulse-events-latest">—</span></small>
+                    <button class="pulse-link" onclick="switchTab('events')">See Events</button>
+                </article>
+            </div>
+            <div class="pulse-feed">
+                <h3>Latest community activity</h3>
+                <ul id="pulse-feed-list"></ul>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <section class="tabs-section">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="stories" onclick="switchTab('stories')">
+                    📖 Stories
+                </button>
+                <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">
+                    📷 Photo Gallery
+                </button>
+                <button class="tab-btn" data-tab="recipes" onclick="switchTab('recipes')">
+                    🍽️ Recipes
+                </button>
+                <button class="tab-btn" data-tab="events" onclick="switchTab('events')">
+                    🎉 Events
+                </button>
+                <button class="tab-btn" data-tab="contribute" onclick="switchTab('contribute')">
+                    ✍️ Contribute
+                </button>
+            </div>
+        </section>
+
+        <!-- Stories Tab -->
+        <section id="stories-tab" class="tab-content active">
+            <div class="section-header">
+                <h2>My Goa Stories</h2>
+                <p>Real stories from real people about their Goan heritage and experiences</p>
+            </div>
+            <div class="story-search-wrapper">
+                <input id="story-search" type="text" placeholder="Search stories by title, name, or location" oninput="handleStorySearch(event)">
+            </div>
+            <div class="stories-grid" id="stories-container">
+                <!-- Stories will be dynamically inserted here -->
+            </div>
+            <div class="empty-state" id="stories-empty">
+                <img src="https://cdn-icons-png.flaticon.com/512/3875/3875172.png" alt="No stories">
+                <h3>No stories yet!</h3>
+                <p>Be the first to share your Goa story</p>
+                <button class="cta-button" onclick="switchTab('contribute')">Share Your Story</button>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Tab -->
+        <section id="photos-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Photo Gallery</h2>
+                <p>Beautiful moments captured by our community</p>
+            </div>
+            <div class="photos-grid" id="photos-container">
+                <!-- Photos will be dynamically inserted here -->
+            </div>
+            <div class="empty-state" id="photos-empty">
+                <img src="https://cdn-icons-png.flaticon.com/512/2659/2659360.png" alt="No photos">
+                <h3>No photos yet!</h3>
+                <p>Share your beautiful Goa photographs</p>
+                <button class="cta-button" onclick="switchTab('contribute')">Upload Photo</button>
+            </div>
+        </section>
+
+        <!-- Recipes Tab -->
+        <section id="recipes-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Traditional Goan Recipes</h2>
+                <p>Authentic recipes passed down through generations</p>
+            </div>
+            <div class="recipes-grid" id="recipes-container">
+                <!-- Recipes will be dynamically inserted here -->
+            </div>
+            <div class="empty-state" id="recipes-empty">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="No recipes">
+                <h3>No recipes yet!</h3>
+                <p>Share your family's traditional Goan recipe</p>
+                <button class="cta-button" onclick="switchTab('contribute')">Share Recipe</button>
+            </div>
+        </section>
+
+        <!-- Events Tab -->
+        <section id="events-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Community Events</h2>
+                <p>Discover meetups, performances, and festivals from Goa Unboxed readers</p>
+            </div>
+            <div class="events-grid" id="events-container">
+                <!-- Events inserted dynamically -->
+            </div>
+            <div class="empty-state" id="events-empty">
+                <img src="https://cdn-icons-png.flaticon.com/512/2630/2630645.png" alt="No events">
+                <h3>No events announced</h3>
+                <p>Share an upcoming Goan event or meetup</p>
+                <button class="cta-button" onclick="switchTab('contribute')">Host an Event</button>
+            </div>
+        </section>
+
+        <!-- Contribute Tab -->
+        <section id="contribute-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Share Your Contribution</h2>
+                <p>Choose what you'd like to share with the community</p>
+            </div>
+
+            <div class="contribution-selector">
+                <div class="contribution-card" onclick="showForm('story')">
+                    <div class="contribution-icon">📖</div>
+                    <h3>Share a Story</h3>
+                    <p>Tell us about your Goan heritage, memories, or experiences</p>
+                </div>
+                <div class="contribution-card" onclick="showForm('photo')">
+                    <div class="contribution-icon">📷</div>
+                    <h3>Upload Photo</h3>
+                    <p>Share beautiful photographs of Goa's heritage and culture</p>
+                </div>
+                <div class="contribution-card" onclick="showForm('recipe')">
+                    <div class="contribution-icon">🍽️</div>
+                    <h3>Share Recipe</h3>
+                    <p>Share your traditional Goan family recipes</p>
+                </div>
+                <div class="contribution-card" onclick="showForm('event')">
+                    <div class="contribution-icon">🎉</div>
+                    <h3>Host an Event</h3>
+                    <p>Tell the community about an upcoming Goan event or meetup</p>
+                </div>
+            </div>
+
+            <!-- Story Form -->
+            <div id="story-form" class="contribution-form" style="display: none;">
+                <button class="back-btn" onclick="hideAllForms()">Back</button>
+
+                <h3>Share Your Story</h3>
+                <form onsubmit="submitStory(event)">
+                    <div class="form-group">
+                        <label for="story-name">Your Name *</label>
+                        <input type="text" id="story-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="story-title">Story Title *</label>
+                        <input type="text" id="story-title" required placeholder="Give your story a title">
+                    </div>
+                    <div class="form-group">
+                        <label for="story-content">Your Story *</label>
+                        <textarea id="story-content" rows="8" required placeholder="Share your Goa story, memories, or experiences..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="story-location">Location (Optional)</label>
+                        <input type="text" id="story-location" placeholder="e.g., Panjim, Margao">
+                    </div>
+                    <button type="submit" class="submit-btn">Publish Story</button>
+                </form>
+            </div>
+
+            <!-- Photo Form -->
+            <div id="photo-form" class="contribution-form" style="display: none;">
+                <button class="back-btn" onclick="hideAllForms()">Back</button>
+
+                <h3>Upload Your Photo</h3>
+                <form onsubmit="submitPhoto(event)">
+                    <div class="form-group">
+                        <label for="photo-name">Your Name *</label>
+                        <input type="text" id="photo-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-title">Photo Title *</label>
+                        <input type="text" id="photo-title" required placeholder="Give your photo a title">
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-description">Description *</label>
+                        <textarea id="photo-description" rows="4" required placeholder="Tell us about this photo..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Photo *</label>
+                        <input type="file" id="photo-upload" accept="image/*" required onchange="previewImage(event)">
+                        <div id="photo-preview" class="photo-preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo-location">Location (Optional)</label>
+                        <input type="text" id="photo-location" placeholder="e.g., Baga Beach, Fort Aguada">
+                    </div>
+                    <button type="submit" class="submit-btn">Upload Photo</button>
+                </form>
+            </div>
+
+            <!-- Recipe Form -->
+            <div id="recipe-form" class="contribution-form" style="display: none;">
+                <button class="back-btn" onclick="hideAllForms()">← Back</button>
+                <h3>Share Your Recipe</h3>
+                <form onsubmit="submitRecipe(event)">
+                    <div class="form-group">
+                        <label for="recipe-name">Your Name *</label>
+                        <input type="text" id="recipe-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-title">Recipe Name *</label>
+                        <input type="text" id="recipe-title" required placeholder="e.g., Fish Curry, Bebinca">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-description">Description</label>
+                        <textarea id="recipe-description" rows="3" placeholder="Brief description of the dish..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-ingredients">Ingredients *</label>
+                        <textarea id="recipe-ingredients" rows="6" required placeholder="List all ingredients (one per line)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-instructions">Cooking Instructions *</label>
+                        <textarea id="recipe-instructions" rows="8" required placeholder="Step by step cooking instructions..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipe-time">Cooking Time</label>
+                            <input type="text" id="recipe-time" placeholder="e.g., 45 minutes">
+                        </div>
+                        <div class="form-group">
+                            <label for="recipe-servings">Servings</label>
+                            <input type="text" id="recipe-servings" placeholder="e.g., 4-6 people">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Share Recipe</button>
+                </form>
+            </div>
+
+            <!-- Event Form -->
+            <div id="event-form" class="contribution-form" style="display: none;">
+                <button class="back-btn" onclick="hideAllForms()">← Back</button>
+                <h3>Share an Event</h3>
+                <form onsubmit="submitEvent(event)">
+                    <div class="form-group">
+                        <label for="event-name">Organiser Name *</label>
+                        <input type="text" id="event-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="event-title">Event Title *</label>
+                        <input type="text" id="event-title" required placeholder="e.g., Goan Heritage Walk">
+                    </div>
+                    <div class="form-group">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" rows="4" placeholder="Share details about the event"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-location">Location</label>
+                        <input type="text" id="event-location" placeholder="e.g., Panjim, Old Goa">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-time">Time</label>
+                            <input type="time" id="event-time">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-link">Event Link (optional)</label>
+                        <input type="url" id="event-link" placeholder="https://">
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Event</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+   <!-- Success Modal -->
+<div id="success-modal" class="modal">
+    <div class="modal-content">
+        <div class="success-icon">✓</div>
+        <h2>Thank You!</h2>
+        <p id="success-message"></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+    <footer class="site-footer">
+        <div class="footer-compact" style="text-align:center;">
+            <span>&copy; 2025 Goa Unboxed. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        let stories = [];
+        let photos = [];
+        let recipes = [];
+        let events = [];
+        let storySearchTerm = '';
+
+        let isAuthenticated = false;
+        let userProfile = null;
+
+        async function checkAuthStatus() {
+            try {
+                const res = await fetch('api/auth_status.php', {
+                    cache: 'no-store',
+                    credentials: 'include'
+                });
+
+                const payload = await res.json();
+                isAuthenticated = payload.authenticated === true;
+                userProfile = payload.user || null;
+                updateUserPill();
+            } catch (error) {
+                console.warn('Unable to verify auth state', error);
+            }
+        }
+
+        function updateUserPill() {
+            const pill = document.getElementById('user-pill');
+            if (!pill) return;
+
+            if (!isAuthenticated) {
+                pill.innerHTML = '<a class="pill-login" href="login.html">Log in</a>';
+                return;
+            }
+
+            const initials = (userProfile?.name || 'Member').split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
+            pill.innerHTML = `
+                <div class="pill-avatar">${initials}</div>
+                <div class="pill-info">
+                    <span class="pill-name">${userProfile?.name || 'Member'}</span>
+                    <button class="pill-logout" onclick="logout()">Log out</button>
+                </div>`;
+        }
+
+        async function logout() {
+            try {
+                await fetch('api/logout.php', { method: 'POST', credentials: 'include' });
+            } catch (error) {
+                console.error('Logout failed', error);
+            }
+            isAuthenticated = false;
+            userProfile = null;
+            updateUserPill();
+        }
+
+        async function loadData() {
+            await checkAuthStatus();
+            try {
+                const res = await fetch('api/community_contributions.php?ts=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('Unable to load contributions');
+
+                const data = await res.json();
+                stories = Array.isArray(data.stories) ? data.stories : [];
+                photos = Array.isArray(data.photos) ? data.photos : [];
+                recipes = Array.isArray(data.recipes) ? data.recipes : [];
+                events = Array.isArray(data.events) ? data.events : [];
+            } catch (error) {
+                console.error('Load error', error);
+            }
+            renderStories(storySearchTerm);
+            renderPhotos();
+            renderRecipes();
+            renderEvents();
+        }
+
+        async function submitContribution(type, entry) {
+            const response = await fetch('api/community_contributions.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type, entry })
+            });
+            if (!response.ok) {
+                const payload = await response.json().catch(() => ({}));
+                throw new Error(payload.error || 'Failed to submit contribution');
+            }
+            const payload = await response.json();
+            return payload.entry;
+        }
+
+        // Switch tabs and optionally scroll into view
+        function switchTab(tabName, options = {}) {
+            const scroll = options.scroll !== false;
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to selected tab
+            const tabButton = document.querySelector(`[data-tab="${tabName}"]`);
+            const tabSection = document.getElementById(`${tabName}-tab`);
+            if (tabButton) tabButton.classList.add('active');
+            if (tabSection) tabSection.classList.add('active');
+
+            // Hide all forms when switching tabs
+            hideAllForms();
+
+            if (scroll && tabSection) {
+                const tabsSection = document.querySelector('.tabs-section');
+                const offset = (tabsSection?.offsetHeight || 0) + 30;
+                const top = tabSection.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+            }
+        }
+
+        // Scroll to contribute section
+        function scrollToContribute() {
+            switchTab('contribute');
+        }
+
+        // Show contribution form
+        function showForm(formType) {
+            hideAllForms();
+            document.querySelector('.contribution-selector').style.display = 'none';
+            document.getElementById(`${formType}-form`).style.display = 'block';
+        }
+
+        // Hide all forms
+        function hideAllForms() {
+            document.querySelectorAll('.contribution-form').forEach(form => form.style.display = 'none');
+            const selector = document.querySelector('.contribution-selector');
+            if (selector) selector.style.display = 'grid';
+        }
+
+        // Preview uploaded image
+        function previewImage(event) {
+            const preview = document.getElementById('photo-preview');
+            const file = event.target.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Submit story
+        function submitStory(event) {
+            event.preventDefault();
+            
+            const story = {
+                id: Date.now(),
+                name: document.getElementById('story-name').value,
+                title: document.getElementById('story-title').value,
+                content: document.getElementById('story-content').value,
+                location: document.getElementById('story-location').value,
+                date: new Date().toLocaleDateString()
+            };
+            submitContribution('stories', story)
+                .then(entry => {
+                    stories.unshift(entry);
+                    renderStories(storySearchTerm);
+                    event.target.reset();
+                    hideAllForms();
+                    showSuccessModal('Your story has been published!');
+                    switchTab('stories');
+                })
+                .catch(error => alert(error.message));
+        }
+
+        // Submit photo
+        function submitPhoto(event) {
+            event.preventDefault();
+            
+            const fileInput = document.getElementById('photo-upload');
+            const file = fileInput.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photo = {
+                        id: Date.now(),
+                        name: document.getElementById('photo-name').value,
+                        title: document.getElementById('photo-title').value,
+                        description: document.getElementById('photo-description').value,
+                        location: document.getElementById('photo-location').value,
+                        imageUrl: e.target.result,
+                        date: new Date().toLocaleDateString()
+                    };
+
+                    submitContribution('photos', photo)
+                        .then(entry => {
+                            photos.unshift(entry);
+                            renderPhotos();
+                            event.target.reset();
+                            document.getElementById('photo-preview').innerHTML = '';
+                            hideAllForms();
+                            showSuccessModal('Your photo has been uploaded!');
+                            switchTab('photos');
+                        })
+                        .catch(error => alert(error.message));
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Submit recipe
+        function submitRecipe(event) {
+            event.preventDefault();
+            
+            const recipe = {
+                id: Date.now(),
+                name: document.getElementById('recipe-name').value,
+                title: document.getElementById('recipe-title').value,
+                description: document.getElementById('recipe-description').value,
+                ingredients: document.getElementById('recipe-ingredients').value,
+                instructions: document.getElementById('recipe-instructions').value,
+                time: document.getElementById('recipe-time').value,
+                servings: document.getElementById('recipe-servings').value,
+                date: new Date().toLocaleDateString()
+            };
+            submitContribution('recipes', recipe)
+                .then(entry => {
+                    recipes.unshift(entry);
+                    renderRecipes();
+                    event.target.reset();
+                    hideAllForms();
+                    showSuccessModal('Your recipe has been shared!');
+                    switchTab('recipes');
+                })
+                .catch(error => alert(error.message));
+        }
+
+        // Submit event
+        function submitEvent(event) {
+            event.preventDefault();
+
+            const eventEntry = {
+                id: Date.now(),
+                name: document.getElementById('event-name').value,
+                title: document.getElementById('event-title').value,
+                description: document.getElementById('event-description').value,
+                location: document.getElementById('event-location').value,
+                date: document.getElementById('event-date').value,
+                time: document.getElementById('event-time').value,
+                link: document.getElementById('event-link').value,
+                date_posted: new Date().toLocaleDateString()
+            };
+
+            submitContribution('events', eventEntry)
+                .then(entry => {
+                    events.unshift(entry);
+                    renderEvents();
+                    event.target.reset();
+                    hideAllForms();
+                    showSuccessModal('Your event has been submitted!');
+                    switchTab('events');
+                })
+                .catch(error => alert(error.message));
+        }
+
+        // Render stories
+        function renderStories(searchTerm = '') {
+            const container = document.getElementById('stories-container');
+            const emptyState = document.getElementById('stories-empty');
+
+            const normalized = searchTerm.trim().toLowerCase();
+            const filtered = normalized ? stories.filter(story => {
+                const haystack = `${story.title} ${story.name} ${story.location}`.toLowerCase();
+                return haystack.includes(normalized);
+            }) : stories;
+
+            if (filtered.length === 0) {
+                container.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            container.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            container.innerHTML = filtered.map(story => `
+                <div class="story-card">
+                    <div class="story-header">
+                        <div class="story-author">
+                            <div class="author-avatar">${story.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <h4>${story.name}</h4>
+                                <p class="story-date">${story.date}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="story-title">${story.title}</h3>
+                    ${story.location ? `<p class="story-location">📍 ${story.location}</p>` : ''}
+                    <p class="story-content">${story.content}</p>
+                    <div class="card-actions">
+                        <button class="read-more-btn" onclick="viewFullStory(${story.id})">Read More</button>
+                        ${isAuthenticated ? `<button class="delete-btn" onclick="deleteContribution('stories', ${story.id})">Delete</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            updatePulse();
+            renderPulseFeed();
+        }
+
+        // Render photos
+        function renderPhotos() {
+            const container = document.getElementById('photos-container');
+            const emptyState = document.getElementById('photos-empty');
+
+            if (photos.length === 0) {
+                container.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            container.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            container.innerHTML = photos.map(photo => `
+                <div class="photo-card" onclick="viewFullPhoto(${photo.id})">
+                    <div class="photo-image">
+                        <img src="${photo.imageUrl}" alt="${photo.title}">
+                    </div>
+                    <div class="photo-info">
+                        <h3>${photo.title}</h3>
+                        <p class="photo-description">${photo.description}</p>
+                        ${photo.location ? `<p class="photo-location">📍 ${photo.location}</p>` : ''}
+                        <p class="photo-credit">By ${photo.name} • ${photo.date}</p>
+                        ${isAuthenticated ? `<div class="card-actions"><button class="delete-btn" onclick="event.stopPropagation(); deleteContribution('photos', ${photo.id})">Delete</button></div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            updatePulse();
+            renderPulseFeed();
+        }
+
+        // Render recipes
+        function renderRecipes() {
+            const container = document.getElementById('recipes-container');
+            const emptyState = document.getElementById('recipes-empty');
+
+            if (recipes.length === 0) {
+                container.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            container.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            container.innerHTML = recipes.map(recipe => `
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <h3>${recipe.title}</h3>
+                        <div class="recipe-meta">
+                            ${recipe.time ? `<span>🕐 ${recipe.time}</span>` : ''}
+                            ${recipe.servings ? `<span>👥 ${recipe.servings}</span>` : ''}
+                        </div>
+                    </div>
+                    ${recipe.description ? `<p class="recipe-description">${recipe.description}</p>` : ''}
+                    <div class="card-actions">
+                        <button class="view-recipe-btn" onclick="viewFullRecipe(${recipe.id})">View Full Recipe</button>
+                        ${isAuthenticated ? `<button class="delete-btn" onclick="deleteContribution('recipes', ${recipe.id})">Delete</button>` : ''}
+                    </div>
+                    <p class="recipe-credit">By ${recipe.name} • ${recipe.date}</p>
+                </div>
+            `).join('');
+            updatePulse();
+            renderPulseFeed();
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('events-container');
+            const emptyState = document.getElementById('events-empty');
+
+            if (events.length === 0) {
+                container.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            container.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            container.innerHTML = events.map(evt => `
+                <div class="event-card">
+                    <div class="event-meta">
+                        <span>${evt.date || 'Date TBA'} ${evt.time ? `• ${evt.time}` : ''}</span>
+                        <span>${evt.location || 'Goa'}</span>
+                    </div>
+                    <h3>${evt.title}</h3>
+                    <p class="event-description">${evt.description}</p>
+                    <p class="photo-credit">By ${evt.name} • ${evt.date_posted || evt.date || ''}</p>
+                    <div class="card-actions">
+                        ${evt.link ? `<button class="view-recipe-btn" onclick="window.open('${evt.link}', '_blank')">More Details</button>` : ''}
+                        ${isAuthenticated ? `<button class="delete-btn" onclick="deleteContribution('events', ${evt.id})">Delete</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            updatePulse();
+            renderPulseFeed();
+        }
+
+        // View full story
+        function viewFullStory(id) {
+            const story = stories.find(s => s.id === id);
+            if (!story) return;
+
+            let modal = document.getElementById('story-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'story-modal';
+                modal.className = 'story-modal';
+                document.body.appendChild(modal);
+            }
+
+            modal.innerHTML = `
+                <div class="story-modal-content">
+                    <button class="story-modal-close" aria-label="Close" onclick="closeStoryModal()">✕</button>
+                    <div class="story-modal-header">
+                        <div class="story-modal-author">
+                            <div class="author-avatar">${story.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <h4>${story.name}</h4>
+                                <p>${story.date}</p>
+                            </div>
+                        </div>
+                        ${story.location ? `<span class="story-modal-location">📍 ${story.location}</span>` : ''}
+                    </div>
+                    <h2>${story.title}</h2>
+                    <div class="story-modal-body">
+                        <p>${story.content.replace(/\n/g, '<br>')}</p>
+                    </div>
+                </div>`;
+
+            modal.style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+
+        function closeStoryModal() {
+            const modal = document.getElementById('story-modal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            modal.innerHTML = '';
+            document.body.classList.remove('modal-open');
+        }
+
+        // View full photo
+        function viewFullPhoto(id) {
+            const photo = photos.find(p => p.id === id);
+            if (!photo) return;
+
+            const modal = document.createElement('div');
+            modal.className = 'photo-modal';
+            modal.innerHTML = `
+                <div class="photo-modal-content">
+                    <button class="photo-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
+                    <img src="${photo.imageUrl}" alt="${photo.title}">
+                    <div class="photo-modal-info">
+                        <h2>${photo.title}</h2>
+                        <p>${photo.description}</p>
+                        ${photo.location ? `<p class="photo-location">📍 ${photo.location}</p>` : ''}
+                        <p class="photo-credit">By ${photo.name} • ${photo.date}</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // View full recipe
+        function viewFullRecipe(id) {
+            const recipe = recipes.find(r => r.id === id);
+            if (!recipe) return;
+
+            const modal = document.createElement('div');
+            modal.className = 'recipe-modal';
+            modal.innerHTML = `
+                <div class="recipe-modal-content">
+                    <button class="recipe-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
+                    <h2>${recipe.title}</h2>
+                    ${recipe.description ? `<p class="recipe-modal-description">${recipe.description}</p>` : ''}
+                    <div class="recipe-modal-meta">
+                        ${recipe.time ? `<span>🕐 ${recipe.time}</span>` : ''}
+                        ${recipe.servings ? `<span>👥 ${recipe.servings}</span>` : ''}
+                    </div>
+                    <div class="recipe-modal-section">
+                        <h3>Ingredients</h3>
+                        <p>${recipe.ingredients.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <div class="recipe-modal-section">
+                        <h3>Instructions</h3>
+                        <p>${recipe.instructions.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <p class="recipe-credit">Recipe by ${recipe.name} • ${recipe.date}</p>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Show success modal
+        function updatePulse() {
+            document.getElementById('pulse-stories-count').textContent = stories.length;
+            document.getElementById('pulse-photos-count').textContent = photos.length;
+            document.getElementById('pulse-recipes-count').textContent = recipes.length;
+            document.getElementById('pulse-events-count').textContent = events.length;
+
+            const latestStory = stories[0];
+            const latestPhoto = photos[0];
+            const latestRecipe = recipes[0];
+            const latestEvent = events[0];
+            document.getElementById('pulse-stories-latest').textContent = latestStory ? latestStory.title : '—';
+            document.getElementById('pulse-photos-latest').textContent = latestPhoto ? latestPhoto.title : '—';
+            document.getElementById('pulse-recipes-latest').textContent = latestRecipe ? latestRecipe.title : '—';
+            document.getElementById('pulse-events-latest').textContent = latestEvent ? latestEvent.title : '—';
+        }
+
+        function renderPulseFeed() {
+            const feed = [
+                ...stories.slice(0, 1).map(item => ({ type: 'Story', title: item.title, author: item.name })),
+                ...photos.slice(0, 1).map(item => ({ type: 'Photo', title: item.title, author: item.name })),
+                ...recipes.slice(0, 1).map(item => ({ type: 'Recipe', title: item.title, author: item.name })),
+                ...events.slice(0, 1).map(item => ({ type: 'Event', title: item.title, author: item.name }))
+            ].slice(0, 4);
+            const list = document.getElementById('pulse-feed-list');
+            list.innerHTML = feed.length
+                ? feed.map(activity => `<li>${activity.type}: <strong>${activity.title}</strong> by <em>${activity.author}</em></li>`).join('')
+                : '<li>No activity yet.</li>';
+        }
+
+        function handleStorySearch(event) {
+            storySearchTerm = event.target.value;
+            renderStories(storySearchTerm);
+        }
+
+        function showSuccessModal(message) {
+            document.getElementById('success-message').textContent = message;
+            document.getElementById('success-modal').style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('success-modal').style.display = 'none';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            handleDeepLink();
+        });
+
+        function handleDeepLink() {
+            const params = new URLSearchParams(window.location.search);
+            const shareType = params.get('share');
+            if (shareType === 'photo') {
+                const locationHint = params.get('location') || '';
+                switchTab('contribute', { scroll: true });
+                showForm('photo');
+                if (locationHint) {
+                    const locInput = document.getElementById('photo-location');
+                    if (locInput) {
+                        locInput.value = locationHint;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
